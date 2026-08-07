@@ -57,6 +57,12 @@ export class LoginMenu implements AfterViewInit, OnDestroy {
   onLoginSubmit(event: Event): void {
     event.preventDefault();
 
+    const termsCheck = document.getElementById('terms-check') as HTMLInputElement | null;
+    if (!termsCheck?.checked) {
+      alert('You must agree to the terms and conditions before logging in.');
+      return;
+    }
+
     const inputName = (document.getElementById('name') as HTMLInputElement | null)?.value.trim() ?? '';
     const inputSurname = (document.getElementById('surname') as HTMLInputElement | null)?.value.trim() ?? '';
     const inputPassword = (document.getElementById('password') as HTMLInputElement | null)?.value ?? '';

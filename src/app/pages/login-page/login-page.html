@@ -1,0 +1,83 @@
+<div class="login-page">
+  <div class="login-wrapper">
+
+    <!-- LEFT SIDE: RING / STARS / NAME / PORTRAIT -->
+    <div class="emblem-side">
+      <div class="stars-arc">
+        <span class="star small">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star big">&#9733;</span>
+        <span class="star">&#9733;</span>
+        <span class="star small">&#9733;</span>
+      </div>
+
+      <div class="ring-container">
+        <div class="ray" style="transform: rotate(-40deg);"></div>
+        <div class="ray" style="transform: rotate(-20deg);"></div>
+        <div class="ray" style="transform: rotate(0deg);"></div>
+        <div class="ray" style="transform: rotate(20deg);"></div>
+        <div class="ray" style="transform: rotate(40deg);"></div>
+        <img class="portrait" src="portrait.png" alt="Player portrait">
+      </div>
+
+      <div class="name-banner">
+        <h1>FOOTBALL SUPERSTAR 2</h1>
+      </div>
+
+      <div class="subtitle">Player Account Access</div>
+    </div>
+
+    <!-- RIGHT SIDE: LOGIN FORM -->
+    <div class="login-side">
+      <div class="login-title">Welcome <span>Back</span></div>
+      <div class="login-subtitle">Log in to continue your football legacy</div>
+
+      <form (ngSubmit)="onLoginSubmit()">
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            required
+            [(ngModel)]="username"
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            [(ngModel)]="password"
+          >
+        </div>
+
+        <div class="terms">
+          <input
+            type="checkbox"
+            id="terms"
+            name="terms"
+            required
+            [(ngModel)]="termsAccepted"
+          >
+          <label for="terms">I agree to the <a href="#">Terms &amp; Conditions</a></label>
+        </div>
+
+        @if (errorMessage) {
+          <div class="error">{{ errorMessage }}</div>
+        }
+
+        <button type="submit" class="login-btn">Login</button>
+      </form>
+
+      <div class="divider">OR</div>
+      <div class="footer-note">Don't have an account? <a href="#">Sign Up</a></div>
+    </div>
+
+  </div>
+</div>

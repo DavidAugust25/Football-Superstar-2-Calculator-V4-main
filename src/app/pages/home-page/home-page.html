@@ -15,12 +15,16 @@
         </div>
     </div>
     <div class="h-100 min-w-500 d-flex justify-content-center align-items-center">
-        <div class="w-80 h-80 d-flex flex-column round-shadow plastic border-light">
-            <div class="w-100 h-1fr border-light">
-                <app-display-menu></app-display-menu>
-            </div>
-            <div class="w-100 flex-grow-1 border-light">
-                <app-main-display></app-main-display>
+        <div id="replace" class="w-80 h-80 d-flex flex-column round-shadow plastic border-light">
+            <div class="carousel">
+                <div class="carousel-slides" [style.transform]="'translateX(-' + currentSlide * 100 + '%)'">
+                    <img *ngFor="let image of images; let i = index" [src]="image" class="carousel-slide" [class.active]="i === currentSlide">
+                </div>
+                <button class="carousel-btn carousel-prev" (click)="prevSlide()">&#10094;</button>
+                <button class="carousel-btn carousel-next" (click)="nextSlide()">&#10095;</button>
+                <div class="carousel-dots">
+                    <span *ngFor="let image of images; let i = index" class="carousel-dot" [class.active]="i === currentSlide" (click)="goToSlide(i)"></span>
+                </div>
             </div>
         </div>
     </div>

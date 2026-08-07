@@ -1,5 +1,7 @@
 {
   "routes": {
-    "/Version_4.1": {}
+    "/": {},
+    "/Version_4.1": {},
+    "/login": {}
   }
 }
